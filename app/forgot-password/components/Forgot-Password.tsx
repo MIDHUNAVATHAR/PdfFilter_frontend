@@ -1,4 +1,3 @@
-// components/ForgotPassword.tsx
 "use client";
 
 import { useRouter } from "next/navigation";
