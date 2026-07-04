@@ -22,6 +22,7 @@ const SignInForm = () => {
                 await AuthService.verify();
                 router.push("/get-started");
             } catch {
+                console.error("an error happen while verify refrehtoken")
                 // Stay on signin page if not authenticated
             }
         };

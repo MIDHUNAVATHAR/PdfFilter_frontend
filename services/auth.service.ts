@@ -1,58 +1,62 @@
 import { api } from "./api";
+import type {SignupPayload,OtpPayload,EmailPayload,ResetPasswordPayload,LoginPayload} from "./types/auth.service.type.ts"
+import type { API_RESPONSE } from "./types/common.types";
+import { API_ROUTES } from "@/constants/route.constants";
 
-interface SignupPayload {
-    fullName: string;
-    email: string;
-    password: string;
-}
 
-interface EmailPayload {
-    email: string;
-}
-
-interface OtpPayload {
-    email: string;
-    otp: string;
-}
-
-interface ResetPasswordPayload {
-    email: string;
-    password: string;
-    confirmPassword: string;
-}
-
-interface LoginPayload {
-    email: string;
-    password: string;
-    remember_me: boolean;
-}
 
 export const AuthService = {
-    signup(data: SignupPayload) {
-        return api.post("/auth/signup", data);
-    },
-    verifyOtp(data: OtpPayload) {
-        return api.post("/auth/verify-signup", data);
-    },
-    resendOtp(data: EmailPayload) {
-        return api.post("/auth/resend-otp", data);
-    },
-    forgotPassword(data: EmailPayload) {
-        return api.post("/auth/forgot-password", data);
-    },
-    verifyForgotPassword(data: OtpPayload) {
-        return api.post("/auth/verify-forgot-password", data);
-    },
-    resetPassword(data: ResetPasswordPayload) {
-        return api.post("/auth/reset-password", data);
-    },
-    login(data: LoginPayload) {
-        return api.post("/auth/login", data);
-    },
-    logout() {
-        return api.post("/auth/logout");
-    },
-    verify() {
-        return api.get("/auth/verify");
-    },
+  signup: (data: SignupPayload) =>{
+    const response = api.post(API_ROUTES.AUTH.SIGNUP, data)
+    return response;
+  },
+
+  verifyOtp: (data: OtpPayload) =>{
+     const response = api.post<API_RESPONSE<{}>>(API_ROUTES.AUTH.VERIFY_SIGNUP, data)
+     return response;
+
+  },
+
+  resendOtp: (data: EmailPayload) =>{
+     const response = api.post<API_RESPONSE<{}>>(API_ROUTES.AUTH.RESEND_OTP, data);
+     return response;
+  },
+    
+
+  forgotPassword: (data: EmailPayload) =>{
+      const response = api.post<API_RESPONSE<{}>>(API_ROUTES.AUTH.FORGOT_PASSWORD, data);
+      return response;
+  },
+    
+
+  verifyForgotPassword: (data: OtpPayload) =>{
+      const response = api.post<API_RESPONSE<{}>>(API_ROUTES.AUTH.VERIFY_FORGOT_PASSWORD, data);
+      return response;
+  },
+    
+
+  resetPassword: (data: ResetPasswordPayload) =>{
+      const response = api.post<API_RESPONSE<{}>>(API_ROUTES.AUTH.RESET_PASSWORD, data);
+      return response
+  },
+    
+
+  login: (data: LoginPayload) =>{
+     const response =  api.post<API_RESPONSE<{}>>(API_ROUTES.AUTH.LOGIN, data);
+     return response;
+  },
+   
+
+  logout: () =>{
+    const response = api.post<API_RESPONSE<{}>>(API_ROUTES.AUTH.LOGOUT);
+    return response;
+  },
+    
+
+  verify: () =>{
+    const response =  api.get<API_RESPONSE<{}>>(API_ROUTES.AUTH.VERIFY);
+    return response
+  },
+   
 };
+

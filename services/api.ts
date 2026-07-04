@@ -1,5 +1,7 @@
 import Axios, { AxiosError } from "axios";
 import type { InternalAxiosRequestConfig } from "axios";
+import { API_ROUTES } from "@/constants/route.constants";
+
 
 export const api = Axios.create({
     baseURL: process.env.NEXT_PUBLIC_API_URL,
@@ -21,11 +23,12 @@ type FailedQueueItem = {
 
 let failedQueue: FailedQueueItem[] = [];
 
-const skipRefreshUrls = new Set([
-    "/auth/login",
-    "/auth/verify",
-    "/auth/refresh",
-    "/auth/logout",
+const skipRefreshUrls:Set<string> = new Set([
+    API_ROUTES.AUTH.LOGIN,
+    API_ROUTES.AUTH.VERIFY,
+    API_ROUTES.AUTH.REFRESH,
+    API_ROUTES.AUTH.LOGOUT,
+    
 ]);
 
 const processQueue = (error: unknown) => {
@@ -72,7 +75,7 @@ api.interceptors.response.use(
             isRefreshing = true;
 
             try {
-                await api.post("/auth/refresh");
+                await api.post(API_ROUTES.AUTH.REFRESH);
                 processQueue(null);
                 isRefreshing = false;
                 return api(originalRequest);
@@ -82,9 +85,9 @@ api.interceptors.response.use(
 
                 if (
                     typeof window !== "undefined" &&
-                    window.location.pathname !== "/signin"
+                    window.location.pathname !== API_ROUTES.AUTH.REDIRECT_TO_LOGIN
                 ) {
-                    window.location.href = "/signin";
+                    window.location.href = API_ROUTES.AUTH.REDIRECT_TO_LOGIN;
                 }
                 return Promise.reject(refreshError);
             }
@@ -93,3 +96,5 @@ api.interceptors.response.use(
         return Promise.reject(error);
     },
 );
+
+

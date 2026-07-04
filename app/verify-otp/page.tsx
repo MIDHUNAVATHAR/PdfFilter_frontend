@@ -1,4 +1,3 @@
-// app/verify-otp/page.tsx
 import { Suspense } from "react";
 import OTPVerification from "./components/OtpVerification";
 
