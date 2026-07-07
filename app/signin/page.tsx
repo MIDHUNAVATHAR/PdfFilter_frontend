@@ -40,10 +40,10 @@ const SignInForm = () => {
                 remember_me: rememberMe,
             });
             console.log("login response :",res)
-            setTimeout(()=>{
+           
             router.push("/get-started");
 
-            },50000)
+        
         } catch {
             setError("Invalid email or password");
         } finally {
