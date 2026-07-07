@@ -1,5 +1,3 @@
-// app/landing/components/Pdf3dVisualization.tsx
-'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
 import type * as ThreeTypes from 'three';

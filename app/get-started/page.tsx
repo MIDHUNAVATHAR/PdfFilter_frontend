@@ -6,9 +6,23 @@ import { LogOut, User } from "lucide-react";
 import { AuthService } from "@/services/auth.service";
 
 import GetStarted from "./components/GetStarted";
+import { useEffect } from "react";
 
 const GetStartedPage = () => {
     const router = useRouter();
+
+    useEffect(() => {
+    const verifyUser = async () => {
+        try {
+            await AuthService.verify();
+        } catch {
+            router.replace("/signin");
+        }
+    };
+
+    verifyUser();
+}, [router]);
+
 
     const handleLogout = async () => {
         await AuthService.logout();
@@ -20,7 +34,7 @@ const GetStartedPage = () => {
             <header className="border-b border-gray-200 bg-white">
                 <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
                     <Link href="/" className="text-2xl font-bold">
-                        PagePull
+                        Pdf Extractor
                     </Link>
 
                     <div className="group relative py-2">

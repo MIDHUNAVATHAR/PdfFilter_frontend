@@ -1,4 +1,3 @@
-// components/SignInForm.tsx
 "use client";
 
 import React, { useState } from "react";
@@ -22,7 +21,7 @@ const SignInForm = () => {
                 await AuthService.verify();
                 router.push("/get-started");
             } catch {
-                console.error("an error happen while verify refrehtoken")
+                
                 // Stay on signin page if not authenticated
             }
         };
@@ -59,7 +58,7 @@ const SignInForm = () => {
                             href="/"
                             className="text-2xl font-bold text-gray-900"
                         >
-                            PagePull
+                            Pdf Extractor
                         </Link>
                     </div>
 
@@ -205,7 +204,7 @@ const SignInForm = () => {
                     <div className="relative z-10">
                         {/* Small logo on right side */}
                         <div className="text-white/80 text-sm font-medium mb-12">
-                            PagePull
+                            Pdf Extractor
                         </div>
 
                         {/* Testimonial */}

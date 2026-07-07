@@ -1,4 +1,3 @@
-// components/SignUpForm.tsx
 "use client";
 
 import axios from "axios";
@@ -95,7 +94,7 @@ const SignUpForm = () => {
                             href="/"
                             className="text-2xl font-bold text-gray-900"
                         >
-                            PagePull
+                            Pdf Extractor
                         </Link>
                     </div>
 
@@ -219,10 +218,7 @@ const SignUpForm = () => {
                         </p>
                     </form>
 
-                    {/* Footer */}
-                    <p className="mt-8 text-xs text-gray-400 text-center">
-                        Made with Replit
-                    </p>
+                    
                 </div>
 
                 {/* Right Side - Features/Branding */}

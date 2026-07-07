@@ -1,7 +1,4 @@
-// app/landing/components/Hero.tsx
-'use client';
 
-import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
@@ -28,7 +25,7 @@ const Hero = () => {
       <div className="text-center">
         {/* Badge */}
         <div className="inline-flex items-center bg-gray-100 rounded-full px-4 py-1.5 mb-6">
-          <span className="text-sm font-medium text-gray-700">PagePull v1.0 is live</span>
+          <span className="text-sm font-medium text-gray-700">Pdf Extractor v1.0 is live</span>
         </div>
 
         {/* Main Heading */}
@@ -50,7 +47,7 @@ const Hero = () => {
         {/* CTA Buttons */}
         <div className="flex flex-col sm:flex-row justify-center items-center gap-4 mb-8">
           <Link
-            href="/extract"
+            href="/get-started"
             className="w-full sm:w-auto bg-black text-white px-8 py-3 rounded-lg font-medium hover:bg-gray-800 transition flex items-center justify-center gap-2"
           >
             Start Extracting Free

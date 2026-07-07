@@ -1,7 +1,4 @@
-// components/HowItWorks.js
-'use client';
 
-import React from 'react';
 import { Upload, MousePointer, Download } from 'lucide-react';
 
 const steps = [
