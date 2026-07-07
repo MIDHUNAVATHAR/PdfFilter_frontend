@@ -1,36 +1,148 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PDF Page Extractor (Frontend)
 
-## Getting Started
+An interactive, responsive, and modern web application built using **Next.js 16 (App Router)**, **Tailwind CSS 4**, and **Three.js**. This application allows users to upload PDF documents, preview and select specific pages, reorder pages dynamically, and extract them into a brand new PDF file for download.
 
-First, run the development server:
 
+
+##  Key Features
+
+*   **3D Interactive Landing Page:** Features a beautiful 3D book-flip/page-flip visualization powered by **Three.js** and **WebGL**.
+*   **Authentication & Security:** Full user authentication flow including:
+    *   Sign Up & Sign In
+    *   Email Verification via **OTP** (integrated with Brevo api service)
+    *   Forgot Password & Reset Password flows
+*   **Interactive PDF Workspace:**
+    *   **PDF Uploading:** Seamless file upload with instant metadata parsing (total page count, file name).
+    *   **Interactive PDF Viewer:** High-quality page previews.
+    *   **Page Selection:** Checkbox-based selection to extract only the pages you need.
+    *   **Drag-and-Drop Reordering:** Change page sequence before extraction.
+*   **Fast Extraction & Download:** Single-click extraction communicating with the NestJS backend to generate and download the customized PDF.
+
+
+
+## 📸 Screenshots
+
+# Landing Page
+
+![Landing Page](images/Landing.png)
+![Home Page](images/Home.png)
+![Upload](images/Upload.png)
+![Download](images/Download.png)
+
+
+
+## 🛠️ Prerequisites
+
+Before you run this project, make sure you have the following installed on your computer:
+
+*   **Node.js** (v18.x or v20.x or higher)
+*   **npm** (Node Package Manager, comes with Node.js) or another package manager like **Yarn**, **pnpm**, or **Bun**
+*   **Running Backend Service:** Make sure the NestJS backend service is running (usually at `http://localhost:5000`).
+
+---
+
+## 📥 Setup & Installation on Another Computer
+
+Follow these steps to set up and run this project on a new computer:
+
+### Step 1: Clone or Download the Code
+Clone the repository using Git:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <repository-url>
+cd "PDF-EXTRACTOR /frontend"
+```
+*(Or download the ZIP archive and extract it, then navigate into the `frontend` directory using your terminal).*
+
+### Step 2: Install Dependencies
+Install all the required npm packages:
+```bash
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Step 3: Configure Environment Variables
+1. Copy the template configuration file to create your own environment file:
+   ```bash
+   cp .env.example .env
+   ```
+2. Open the newly created `.env` file and configure your backend URL:
+   ```env
+   NEXT_PUBLIC_API_URL=http://localhost:5000
+   ```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Step 4: Run the Development Server
+Start the Next.js development server:
+```bash
+npm run dev
+```
+Open your browser and navigate to **[http://localhost:3000](http://localhost:3000)** to see the running application.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## ⚙️ Environment Variables Structure
 
-To learn more about Next.js, take a look at the following resources:
+The frontend utilizes Next.js environment variables. Variables prefixed with `NEXT_PUBLIC_` are safely exposed to the client-side browser code.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Create a `.env` file in the root of the `frontend` folder with the following contents:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```env
+# URL of the NestJS backend API service
+NEXT_PUBLIC_API_URL=http://localhost:5000
+```
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 💻 Available Commands
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Here are the scripts defined in `package.json` that you can run:
+
+| Command | Description |
+| :--- | :--- |
+| `npm run dev` | Starts the Next.js local development server with webpack & hot reloading at `http://localhost:3000` |
+| `npm run build` | Builds the application for production, optimizing assets and static page generation |
+| `npm run start` | Starts the production server using the build generated by `npm run build` |
+| `npm run lint` | Runs **ESLint** to find and report static code errors and formatting warnings |
+| `npx tsc --noEmit` | Runs the TypeScript compiler check to verify type safety without outputting files |
+
+\
+
+
+
+## 📂 Project Structure
+
+Here is a quick walkthrough of the main directories in the frontend:
+
+```text
+frontend/
+├── app/                      # Next.js App Router folders & pages
+│   ├── forgot-password/      # Password recovery page
+│   ├── get-started/          # Main PDF workspace dashboard
+│   │   ├── components/       # Workspace UI components (Viewer, Uploader, Buttons)
+│   │   └── types/            # TypeScript type definitions for PDFs
+│   ├── landing/              # Landing page folders & components
+│   │   └── components/       # Hero, Features, & 3D visualizations
+│   ├── signin/               # User login page
+│   ├── signup/               # User registration page
+│   ├── verify-otp/           # OTP email code validation page
+│   ├── globals.css           # Tailwind CSS imports & global styles
+│   ├── layout.tsx            # Main HTML layout wrapper
+│   └── page.tsx              # Root router / landing redirects
+├── constants/                # Global configuration/application constants
+├── hooks/                    # Reusable custom React hooks
+├── lib/                      # Third-party configurations & utilities
+├── services/                 # API connection layer (Axios interceptors & endpoints)
+│   ├── auth.service.ts       # Auth requests (login, register, reset, verify)
+│   └── pdf.service.ts        # PDF upload, extraction, & download links
+├── .env.example              # Sample environment configuration file
+├── package.json              # App metadata, scripts, & dependencies
+└── tsconfig.json             # TypeScript settings
+```
+
+---
+
+## 📦 Core Dependencies
+
+*   **Next.js 16** & **React 19**
+*   **Three.js** & **@types/three** (For the immersive 3D background elements)
+*   **Tailwind CSS 4** (For custom component styling)
+*   **Axios** (For API communication with NestJS)
+*   **Lucide React** (For layout and toolbar icons)
