@@ -25,8 +25,14 @@ An interactive, responsive, and modern web application built using **Next.js 16 
 # Landing Page
 
 ![Landing Page](images/Landing.png)
+
+# Home Page
 ![Home Page](images/Home.png)
+
+# Uploading file 
 ![Upload](images/Upload.png)
+
+# Download option
 ![Download](images/Download.png)
 
 
