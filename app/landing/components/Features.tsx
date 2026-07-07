@@ -1,7 +1,5 @@
 
-'use client';
 
-import React from 'react';
 import { Scissors, Move, Zap, Shield } from 'lucide-react';
 
 const features = [

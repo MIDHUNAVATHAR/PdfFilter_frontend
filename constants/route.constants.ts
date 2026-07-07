@@ -26,5 +26,9 @@ export const API_ROUTES = {
         `${BASE_API_URL}${downloadPath}`,
   
     },
+    PAGE:{
+        LANDING:"/",
+        SIGNUPUP:"/signup",
+    }
 
 } as const;

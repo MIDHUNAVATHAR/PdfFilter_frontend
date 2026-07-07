@@ -1,19 +1,39 @@
-// components/Navbar.js
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState ,useEffect} from 'react';
+import { AuthService } from '@/services/auth.service';
 import { Menu, X } from 'lucide-react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+   const router = useRouter();
 
   const scrollToHowItsWork = () => {
   document.getElementById("how-it-works")?.scrollIntoView({
     behavior: "smooth",
     block: "start",
   });
+
+
 };
+
+
+    useEffect(() => {
+        const checkAuth = async () => {
+          
+            try {
+                await AuthService.verify();
+                console.log("auth service verify api call from langing page.....")
+                router.push("/get-started");
+            } catch {
+                // Silent catch: user remains on the landing page if not authenticated
+                
+            }
+        };
+        checkAuth();  
+    }, [router]);
 
   return (
     <nav className="bg-white border-b border-gray-100 sticky top-0 z-50">
@@ -21,7 +41,7 @@ const Navbar = () => {
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <Link href="/" className="flex-shrink-0 flex items-center">
-            <span className="text-2xl font-bold text-gray-900">PagePull</span>
+            <span className="text-2xl font-bold text-gray-900">Pdf Extractor</span>
           </Link>
 
           {/* Desktop Navigation */}
@@ -61,13 +81,7 @@ const Navbar = () => {
       {isOpen && (
         <div className="md:hidden bg-white border-b border-gray-100">
           <div className="px-4 pt-2 pb-4 space-y-2">
-            <Link
-              href="#features"
-              className="block text-gray-600 hover:text-gray-900 py-2"
-              onClick={() => setIsOpen(false)}
-            >
-              Features
-            </Link>
+           
             <Link
               href="#how-it-works"
               className="block text-gray-600 hover:text-gray-900 py-2"
@@ -75,20 +89,7 @@ const Navbar = () => {
             >
               How it works
             </Link>
-            <Link
-              href="#pricing"
-              className="block text-gray-600 hover:text-gray-900 py-2"
-              onClick={() => setIsOpen(false)}
-            >
-              Pricing
-            </Link>
-            <Link
-              href="#changelog"
-              className="block text-gray-600 hover:text-gray-900 py-2"
-              onClick={() => setIsOpen(false)}
-            >
-              Changelog
-            </Link>
+         
             <Link
               href="/signin"
               className="block text-gray-600 hover:text-gray-900 py-2"

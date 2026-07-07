@@ -1,6 +1,6 @@
 
 
 
-export default function middleware(){
+export default function proxy(){
 
 }
